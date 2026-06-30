@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TMV Admission Assistant - Chatbot</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#E9F1FA]">
+  <div class="chatbot-container">
+    
+    <!-- Login/Registration Modal -->
+    <div id="authModal" class="modal-overlay hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="authTitle" class="text-2xl font-bold text-slate-800">Login</h2>
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <button id="logoutBtn" class="logout-button" style="display: none;">Logout</button>
+            <button id="closeAuthModal" class="text-gray-500 hover:text-slate-800 text-2xl">&times;</button>
+          </div>
+        </div>
+        
+        <form id="authForm" class="modal-body" novalidate>
+          <div id="authError" class="auth-error" style="display: none;"></div>
+          <div id="loginForm" class="form-section">
+            <input type="email" id="loginEmail" placeholder="Email" class="form-input">
+            <div class="password-field">
+              <input type="password" id="loginPassword" placeholder="Password" class="form-input">
+              <button type="button" class="toggle-password" onclick="togglePasswordVisibility('loginPassword', this)">👁</button>
+            </div>
+            <button type="submit" class="form-button">Login</button>
+            <p class="form-toggle">Don't have an account? <a href="#" onclick="switchToRegister(event)">Register</a></p>
+          </div>
+          
+          <div id="registerForm" class="form-section hidden">
+            <input type="text" id="registerName" placeholder="Full Name" class="form-input">
+            <input type="email" id="registerEmail" placeholder="Email" class="form-input">
+            <div class="password-field">
+              <input type="password" id="registerPassword" placeholder="Password" class="form-input">
+              <button type="button" class="toggle-password" onclick="togglePasswordVisibility('registerPassword', this)">👁</button>
+            </div>
+            <div class="password-field">
+              <input type="password" id="registerConfirmPassword" placeholder="Confirm Password" class="form-input">
+              <button type="button" class="toggle-password" onclick="togglePasswordVisibility('registerConfirmPassword', this)">👁</button>
+            </div>
+            <button type="submit" class="form-button">Register</button>
+            <p class="form-toggle">Already have an account? <a href="#" onclick="switchToLogin(event)">Login</a></p>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- Chat History Sidebar -->
+    <div id="chatHistorySidebar" class="chat-history-sidebar">
+      <div class="sidebar-header">
+        <h3 class="text-slate-800 font-bold">Chat History</h3>
+        <button id="closeSidebar" class="text-gray-500 hover:text-slate-800 text-2xl">&times;</button>
+      </div>
+      <div id="historyList" class="history-list">
+        <p class="text-gray-500 text-sm p-4">No chat history yet</p>
+      </div>
+      <div class="sidebar-footer">
+        <button id="clearHistory" class="clear-history-btn">Clear All</button>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="chatbot-header">
+      <button id="sidebarToggle" class="sidebar-toggle" title="Chat History">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+
+      <div class="header-center">
+        <div class="bot-avatar">
+          <span>🎓</span>
+        </div>
+        <div>
+          <h1 class="header-title">TMV Admission Assistant</h1>
+          <p class="header-subtitle">Tilak Maharashtra Vidyapeeth, Pune</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="online-indicator">
+          <span class="online-dot"></span>
+          <span class="online-text">Online</span>
+        </div>
+        <button id="authToggle" class="auth-button" title="Login/Register">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 12a4 4 0 100-8 4 4 0 000 8zm0 2c-1.333 0-4 .667-4 2v2h8v-2c0-1.333-2.667-2-4-2z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Chat Body -->
+    <div id="chatBody" class="chat-body">
+      <div class="chat-messages" id="chatMessages">
+        <div id="chatPlaceholder" class="chat-placeholder">
+          <div class="placeholder-spinner"></div>
+          <p>Starting assistant...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input Bar -->
+    <div class="input-container">
+      <div class="input-wrapper">
+        <input 
+          type="text" 
+          id="userInput" 
+          placeholder="Ask about courses, fees, admissions..."
+          class="user-input"
+          maxlength="300"
+        >
+        <button id="sendBtn" class="send-button" title="Send message">
+          <span>→</span>
+        </button>
+      </div>
+      <footer class="chatbot-footer">
+        Powered by TMV Knowledge Base · Data sourced from official records
+      </footer>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
